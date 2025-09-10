@@ -1,16 +1,64 @@
 #include <iostream>
+using namespace std;
 
-// TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-int main() {
-    // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
-    auto lang = "C++";
-    std::cout << "Hello and welcome to " << lang << "!\n";
+// Задание
+// Реализуйте класс Дробь. Необходимо хранить числитель и знаменатель в качестве переменных-членов.
+// Реализуйте функции-члены для ввода данных в переменные-члены, для выполнения арифметических операций
+// (сложение, вычитание, умножение, деление, и т.д.)
 
-    for (int i = 1; i <= 5; i++) {
-        // TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        std::cout << "i = " << i << std::endl;
+class Fraction {
+private:
+    int num;
+    int den;
+public:
+    Fraction(int newNum, int newDen) {
+        num = newNum;
+        den = newDen;
+    }
+    int SetNum(int newNum) {
+        num = newNum;
     }
 
-    return 0;
-    // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
+    int GetNum() {
+        return num;
+    }
+
+    int SetDen(int newDen) {
+        den = newDen;
+    }
+
+    int GetDen() {
+        return den;
+    }
+
+    int Sum() {
+        return num + den;
+    }
+    int Myl() {
+        return num * den;
+    }
+
+    int Dil() {
+        if (den == 0) {
+            return 1;
+        } else {
+            return num / den;
+        }
+    }
+
+    int Ris() {
+        return num - den;
+    }
+
+    void Print() {
+        cout << "Sum: " << Sum() << endl;
+        cout << "Dil: " << Dil() << endl;
+        cout << "Ris: " << Ris() << endl;
+        cout << "Myl: " << Myl() << endl;
+    }
+};
+
+int main() {
+    Fraction frac(3, 4);
+    frac.Print();
 }
